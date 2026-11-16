@@ -1,0 +1,258 @@
+/* ===================================================================
+   FeeVault – Modern Bootstrap Carousel Customizations
+   Smooth Transitions, Glassmorphism Controls & Animated Pill Indicators
+   =================================================================== */
+
+/* Hero Carousel */
+.hero .carousel-item {
+  min-height: 520px;
+  padding: 85px 0 45px;
+}
+
+.hero .carousel-inner,
+.carousel-inner {
+  overflow: hidden !important;
+  width: 100%;
+}
+
+/* Custom Animated Pill Indicators */
+.carousel-indicators {
+  margin-bottom: 14px;
+  gap: 8px;
+}
+
+.carousel-indicators [data-bs-target] {
+  background: rgba(255, 255, 255, 0.4);
+  width: 12px;
+  height: 6px;
+  border-radius: 99px;
+  border: 0;
+  opacity: 1;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 0;
+}
+
+.carousel-indicators .active {
+  background: #FDE68A;
+  width: 38px;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+}
+
+/* Glassmorphism Carousel Navigation Controls */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 52px;
+  height: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 50%;
+  opacity: 0.85;
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+.hero .carousel-control-prev {
+  left: 20px;
+}
+
+.hero .carousel-control-next {
+  right: 20px;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.6);
+  opacity: 1;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Testimonial & Review Carousel */
+#reviewsCarousel .carousel-indicators {
+  position: static;
+  margin-top: 30px;
+}
+
+#reviewsCarousel .carousel-indicators [data-bs-target] {
+  background: #CBD5E1;
+}
+
+#reviewsCarousel .carousel-indicators .active {
+  background: var(--primary);
+  width: 32px;
+}
+
+#reviewsCarousel .carousel-control-prev,
+#reviewsCarousel .carousel-control-next {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  opacity: 1;
+}
+
+#reviewsCarousel .carousel-control-prev:hover,
+#reviewsCarousel .carousel-control-next:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+#reviewsCarousel .carousel-control-prev-icon,
+#reviewsCarousel .carousel-control-next-icon {
+  filter: invert(1);
+}
+
+#reviewsCarousel .carousel-control-prev:hover .carousel-control-prev-icon,
+#reviewsCarousel .carousel-control-next:hover .carousel-control-next-icon {
+  filter: invert(0);
+}
+
+#reviewsCarousel .carousel-control-prev {
+  left: 0;
+}
+
+#reviewsCarousel .carousel-control-next {
+  right: 0;
+}
+
+/* "Why FeeVault" (Core Advantages) Section & Carousel */
+#why {
+  background: linear-gradient(145deg, #0C367C 0%, #1654B8 50%, #1A60CF 100%);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0;
+}
+
+#why::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(37, 117, 252, 0.28) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#why::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#why .sec-badge {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FBBF24;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+#why .sec-title {
+  color: #FFFFFF;
+}
+
+.why-box {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-xl);
+  padding: 44px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 16px 40px rgba(7, 24, 60, 0.35);
+}
+
+.why-slide {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 46px 36px;
+  max-width: 740px;
+  margin: auto;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.why-slide .why-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #124EA6 0%, #2575FC 100%);
+  color: #FBBF24;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  margin: 0 auto 22px;
+  box-shadow: 0 10px 24px rgba(18, 78, 166, 0.35);
+}
+
+.why-slide h4 {
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: #07183C;
+}
+
+.why-slide p {
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 560px;
+}
+
+#whyCarousel .carousel-control-prev,
+#whyCarousel .carousel-control-next {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  opacity: 1;
+}
+
+#whyCarousel .carousel-control-prev:hover,
+#whyCarousel .carousel-control-next:hover {
+  background: #FBBF24;
+  border-color: #FBBF24;
+}
+
+#whyCarousel .carousel-control-prev-icon,
+#whyCarousel .carousel-control-next-icon {
+  filter: invert(1);
+}
+
+#whyCarousel .carousel-control-prev:hover .carousel-control-prev-icon,
+#whyCarousel .carousel-control-next:hover .carousel-control-next-icon {
+  filter: invert(0);
+}
+
+#whyCarousel .carousel-indicators {
+  position: static;
+  margin: 28px 0 0;
+}
+
+#whyCarousel .carousel-indicators [data-bs-target] {
+  background: rgba(255, 255, 255, 0.45);
+  border: none;
+}
+
+#whyCarousel .carousel-indicators .active {
+  background: #FBBF24;
+  width: 32px;
+}

@@ -1,0 +1,16 @@
+# FeeVault Robots.txt
+# Optimized for search engines: Google, Bing, DuckDuckGo, etc.
+
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /login.html
+Allow: /css/
+Allow: /images/
+Allow: /js/
+
+# Crawl Delay
+Crawl-delay: 1
+
+# Sitemap Location
+Sitemap: https://feevault.com/sitemap.xml
