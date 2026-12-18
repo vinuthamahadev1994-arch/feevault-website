@@ -1,4 +1,4 @@
-// FeeVault – Interactive Savings & Interest Calculator
+// FeeVault – Interactive Savings Planner (Principal Only, Zero Interest)
 (function () {
   var m = document.getElementById('monthly');
   var n = document.getElementById('months');
@@ -10,7 +10,7 @@
   var kidsVal = document.getElementById('kidsVal');
   var totalOut = document.getElementById('totalOut');
   var principalOut = document.getElementById('principalOut');
-  var interestOut = document.getElementById('interestOut');
+  var durationOut = document.getElementById('durationOut');
   var perKidOut = document.getElementById('perKidOut');
   var loanSavingsTip = document.getElementById('loanSavingsTip');
 
@@ -28,28 +28,18 @@
     if (monthsVal) monthsVal.textContent = months + (months === 1 ? ' month' : ' months');
     if (kidsVal) kidsVal.textContent = kids + (kids === 1 ? ' child' : ' children');
 
-    // Recurring deposit interest calculation at 6.8% p.a.
-    var annualRate = 0.068;
+    // Pure principal calculation only (no interest)
     var principalPerKid = monthly * months;
-    // Standard RD Interest formula: P * [n*(n+1) / 2] * (r / 12)
-    var interestPerKid = monthly * (months * (months + 1) / 2) * (annualRate / 12);
-    
-    var totalPerKid = principalPerKid + interestPerKid;
-    var totalAllKids = totalPerKid * kids;
-    var totalPrincipal = principalPerKid * kids;
-    var totalInterest = interestPerKid * kids;
-
-    // Credit card / personal loan 15% interest avoidance
-    var loanAvoided = totalPrincipal * 0.15 * (months / 12);
+    var totalAllKids = principalPerKid * kids;
 
     if (totalOut) totalOut.textContent = fmt(totalAllKids);
-    if (principalOut) principalOut.textContent = fmt(totalPrincipal);
-    if (interestOut) interestOut.textContent = '+' + fmt(totalInterest);
+    if (principalOut) principalOut.textContent = fmt(totalAllKids);
+    if (durationOut) durationOut.textContent = months + (months === 1 ? ' month' : ' months');
     if (perKidOut) {
-      perKidOut.textContent = fmt(totalPerKid) + ' per child (' + fmt(principalPerKid) + ' saved + ' + fmt(interestPerKid) + ' interest)';
+      perKidOut.textContent = fmt(principalPerKid) + ' per child saved and ready before school opens';
     }
     if (loanSavingsTip) {
-      loanSavingsTip.textContent = '💡 You earn ' + fmt(totalInterest) + ' in escrow yield and avoid ~' + fmt(loanAvoided) + ' in high-interest emergency loan fees!';
+      loanSavingsTip.textContent = '💡 Save ' + fmt(totalAllKids) + ' steadily with zero debt and earn 100 coins per person when you refer friends!';
     }
   }
 
